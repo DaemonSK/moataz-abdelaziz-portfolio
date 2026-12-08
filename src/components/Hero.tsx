@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { ArrowDownRight, Download, MapPin } from 'lucide-react';
-import { HERO_FRAMES, PROFILE, SITE_META } from '../data/portfolio';
+import { ArrowDownRight, Film, Mail, MapPin } from 'lucide-react';
+import { HERO_FRAMES, PROFILE } from '../data/portfolio';
+import { Reveal } from './Reveal';
 
 export function Hero() {
   const [frameIdx, setFrameIdx] = useState(0);
@@ -16,35 +17,36 @@ export function Hero() {
 
   return (
     <section id="top" className="relative overflow-hidden border-b hairline bg-[#08080A]">
-      {/* Background Cinema Frame Showcase */}
       <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-8 sm:pb-24 sm:pt-14">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-xs tracking-[0.22em] text-[#C9A96E]">01 — COVER</span>
-            <span className="h-px w-8 bg-white/15" />
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#96938C]">
-              <MapPin className="h-3 w-3 text-[#C9A96E]" />
-              {PROFILE.location} · {PROFILE.availability}
-            </span>
-          </div>
+        <Reveal variant="fade">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-xs tracking-[0.22em] text-[#C9A96E]">01 — COVER</span>
+              <span className="h-px w-8 bg-white/15" />
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#96938C]">
+                <MapPin className="h-3 w-3 text-[#C9A96E]" />
+                {PROFILE.location} · {PROFILE.availability}
+              </span>
+            </div>
 
-          <div className="flex items-center gap-2">
-            {HERO_FRAMES.map((frame, i) => (
-              <button
-                key={frame.src}
-                onClick={() => setFrameIdx(i)}
-                className={`h-1.5 rounded-full transition-all ${
-                  i === frameIdx ? 'w-7 bg-[#C9A96E]' : 'w-2 bg-white/20 hover:bg-white/40'
-                }`}
-                aria-label={`Show cover frame ${i + 1}: ${frame.project}`}
-              />
-            ))}
+            <div className="flex items-center gap-2">
+              {HERO_FRAMES.map((frame, i) => (
+                <button
+                  key={frame.src}
+                  onClick={() => setFrameIdx(i)}
+                  className={`h-1.5 rounded-full transition-all ${
+                    i === frameIdx ? 'w-7 bg-[#C9A96E]' : 'w-2 bg-white/20 hover:bg-white/40'
+                  }`}
+                  aria-label={`Show cover frame ${i + 1}: ${frame.project}`}
+                />
+              ))}
+            </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Main Hero Split Layout */}
         <div className="grid items-end gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div className="animate-fade-slow lg:col-span-5">
             <p className="font-mono text-[11px] tracking-[0.22em] text-[#C9A96E] uppercase">
               Director of Photography · 1st AC · Camera Operator
             </p>
@@ -66,25 +68,23 @@ export function Hero() {
                 <ArrowDownRight className="h-3.5 w-3.5" />
               </a>
               <a
-                href={SITE_META.portfolioPdfUrl}
-                download
+                href="#filmography"
                 className="inline-flex items-center gap-2 rounded-sm border hairline bg-[#111115] px-4 py-2.5 font-mono text-xs text-[#F2EFE9] transition hover:border-[#C9A96E] hover:text-[#C9A96E]"
               >
-                <Download className="h-3.5 w-3.5" />
-                <span>Editorial Portfolio PDF</span>
+                <Film className="h-3.5 w-3.5" />
+                <span>Complete Filmography</span>
               </a>
               <a
-                href={SITE_META.atsResumePdfUrl}
-                download
+                href="#contact"
                 className="inline-flex items-center gap-2 rounded-sm border hairline px-4 py-2.5 font-mono text-xs text-[#96938C] transition hover:border-[#C9A96E] hover:text-[#F2EFE9]"
               >
-                <Download className="h-3.5 w-3.5" />
-                <span>US ATS Resume</span>
+                <Mail className="h-3.5 w-3.5" />
+                <span>Contact</span>
               </a>
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          <Reveal variant="fade" delay={140} className="lg:col-span-7">
             <div className="relative aspect-video w-full overflow-hidden rounded-sm border hairline bg-[#111115] shadow-2xl">
               {HERO_FRAMES.map((frame, i) => (
                 <img
@@ -92,7 +92,7 @@ export function Hero() {
                   src={frame.src}
                   alt={`${frame.project} (${frame.year}) — ${frame.role}`}
                   className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
-                    i === frameIdx ? 'opacity-100' : 'opacity-0'
+                    i === frameIdx ? 'hero-frame-active opacity-100' : 'opacity-0'
                   }`}
                 />
               ))}
@@ -111,36 +111,38 @@ export function Hero() {
                 </span>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
 
         {/* Verified Highlights Strip */}
-        <div className="mt-12 grid grid-cols-2 gap-4 border-t hairline pt-8 sm:grid-cols-4">
-          <div>
-            <p className="font-serif text-3xl text-[#F2EFE9]">{PROFILE.yearsExperience}</p>
-            <p className="mt-1 font-mono text-[11px] tracking-wider text-[#96938C] uppercase">
-              Years On Set (UAE · KSA · Egypt)
-            </p>
+        <Reveal variant="up" delay={180}>
+          <div className="mt-12 grid grid-cols-2 gap-4 border-t hairline pt-8 sm:grid-cols-4">
+            <div>
+              <p className="font-serif text-3xl text-[#F2EFE9]">{PROFILE.yearsExperience}</p>
+              <p className="mt-1 font-mono text-[11px] tracking-wider text-[#96938C] uppercase">
+                Years On Set (UAE · KSA · Egypt)
+              </p>
+            </div>
+            <div>
+              <p className="font-serif text-3xl text-[#F2EFE9]">5 DP Credits</p>
+              <p className="mt-1 font-mono text-[11px] tracking-wider text-[#96938C] uppercase">
+                2026 Abu Dhabi & Dubai Slate
+              </p>
+            </div>
+            <div>
+              <p className="font-serif text-3xl text-[#F2EFE9]">2 Netflix</p>
+              <p className="mt-1 font-mono text-[11px] tracking-wider text-[#96938C] uppercase">
+                Original Productions (2025 1st AC)
+              </p>
+            </div>
+            <div>
+              <p className="font-serif text-3xl text-[#F2EFE9]">RGU Nominee</p>
+              <p className="mt-1 font-mono text-[11px] tracking-wider text-[#96938C] uppercase">
+                Belmont Filmhouse, Scotland
+              </p>
+            </div>
           </div>
-          <div>
-            <p className="font-serif text-3xl text-[#F2EFE9]">5 DP Credits</p>
-            <p className="mt-1 font-mono text-[11px] tracking-wider text-[#96938C] uppercase">
-              2026 Abu Dhabi & Dubai Slate
-            </p>
-          </div>
-          <div>
-            <p className="font-serif text-3xl text-[#F2EFE9]">2 Netflix</p>
-            <p className="mt-1 font-mono text-[11px] tracking-wider text-[#96938C] uppercase">
-              Original Productions (2025 1st AC)
-            </p>
-          </div>
-          <div>
-            <p className="font-serif text-3xl text-[#F2EFE9]">RGU Nominee</p>
-            <p className="mt-1 font-mono text-[11px] tracking-wider text-[#96938C] uppercase">
-              Belmont Filmhouse, Scotland
-            </p>
-          </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

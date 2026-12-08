@@ -8,7 +8,6 @@ from PIL import Image
 CHROME_PATH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 MEDIA_DIR = r"d:\Antigravity projects\hager uncle project\portfolio-site\public\media"
 DELIVERABLES_DIR = r"d:\Antigravity projects\hager uncle project\deliverables"
-PUBLIC_DL_DIR = r"d:\Antigravity projects\hager uncle project\portfolio-site\public\downloads"
 
 PDF_NAME = "Moataz_Abdelaziz_Cinematography_Portfolio.pdf"
 SITE_URL = os.environ.get("PORTFOLIO_SITE_URL", "").strip()
@@ -758,7 +757,6 @@ def build_html() -> str:
 def main():
     global TMP_JPG_DIR
     os.makedirs(DELIVERABLES_DIR, exist_ok=True)
-    os.makedirs(PUBLIC_DL_DIR, exist_ok=True)
 
     pdf_deliv = os.path.join(DELIVERABLES_DIR, PDF_NAME)
     tmp_html = os.path.join(DELIVERABLES_DIR, "_portfolio_pdf_tmp.html")
@@ -790,9 +788,6 @@ def main():
     doc = pymupdf.open(pdf_deliv)
     print(f"Generated Editorial Portfolio PDF: {pdf_deliv} ({len(doc)} pages, {os.path.getsize(pdf_deliv)/1024/1024:.2f} MB)")
     assert 12 <= len(doc) <= 18, f"Expected 12-18 pages, got {len(doc)}"
-
-    shutil.copy2(pdf_deliv, os.path.join(PUBLIC_DL_DIR, PDF_NAME))
-    print("Copied Editorial Portfolio PDF to public/downloads/.")
 
 
 if __name__ == "__main__":

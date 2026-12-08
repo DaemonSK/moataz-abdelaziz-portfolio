@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Navbar } from './components/Navbar';
+import { ScrollProgress } from './components/ScrollProgress';
 import { Hero } from './components/Hero';
 import { CinematographySection } from './components/CinematographySection';
 import { CameraDepartmentSection } from './components/CameraDepartmentSection';
@@ -21,6 +22,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#08080A] text-[#F2EFE9]">
+      <ScrollProgress />
       <Navbar />
       <main>
         <Hero />

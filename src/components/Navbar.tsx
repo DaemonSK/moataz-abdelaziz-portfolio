@@ -1,17 +1,44 @@
-import { useState } from 'react';
-import { Download, Menu, X } from 'lucide-react';
-import { PROFILE, SITE_META } from '../data/portfolio';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { PROFILE } from '../data/portfolio';
 
 const NAV_LINKS = [
-  { href: '#work', index: '02', label: 'DP Work' },
-  { href: '#camera-dept', index: '03', label: 'Camera Dept' },
-  { href: '#commercials', index: '04', label: 'Commercials' },
-  { href: '#filmography', index: '05', label: 'Filmography' },
-  { href: '#contact', index: '06', label: 'Contact' },
+  { href: '#work', id: 'work', index: '02', label: 'DP Work' },
+  { href: '#camera-dept', id: 'camera-dept', index: '03', label: 'Camera Dept' },
+  { href: '#commercials', id: 'commercials', index: '04', label: 'Commercials' },
+  { href: '#filmography', id: 'filmography', index: '05', label: 'Filmography' },
+  { href: '#contact', id: 'contact', index: '06', label: 'Contact' },
 ];
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [activeId, setActiveId] = useState<string>('');
+
+  useEffect(() => {
+    const ids = NAV_LINKS.map((l) => l.id);
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (elements.length === 0 || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0 && visible[0].target.id) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: '-32% 0px -52% 0px',
+        threshold: [0, 0.15, 0.4],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <header className="sticky top-0 z-40 border-b hairline bg-[#08080A]/85 backdrop-blur-md">
@@ -26,36 +53,38 @@ export function Navbar() {
         </a>
 
         <nav className="hidden items-center gap-6 md:flex">
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="group flex items-center gap-1.5 text-xs tracking-wide text-[#96938C] transition hover:text-[#F2EFE9]"
-            >
-              <span className="font-mono text-[10px] text-[#C9A96E]/80 group-hover:text-[#C9A96E]">
-                {item.index}
-              </span>
-              <span>{item.label}</span>
-            </a>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const isActive = activeId === item.id;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                className={`group flex items-center gap-1.5 text-xs tracking-wide transition ${
+                  isActive ? 'text-[#F2EFE9]' : 'text-[#96938C] hover:text-[#F2EFE9]'
+                }`}
+              >
+                <span
+                  className={`font-mono text-[10px] transition ${
+                    isActive ? 'text-[#C9A96E]' : 'text-[#C9A96E]/70 group-hover:text-[#C9A96E]'
+                  }`}
+                >
+                  {item.index}
+                </span>
+                <span className={isActive ? 'border-b border-[#C9A96E]/70 pb-0.5' : ''}>
+                  {item.label}
+                </span>
+              </a>
+            );
+          })}
         </nav>
 
         <div className="hidden items-center gap-2.5 md:flex">
           <a
-            href={SITE_META.atsResumePdfUrl}
-            download
-            className="inline-flex items-center gap-1.5 rounded-sm border hairline px-3 py-1.5 font-mono text-[11px] text-[#F2EFE9] transition hover:border-[#C9A96E] hover:text-[#C9A96E]"
+            href="#contact"
+            className="inline-flex items-center gap-1.5 rounded-sm border border-[#C9A96E]/50 bg-[#C9A96E]/10 px-3.5 py-1.5 font-mono text-[11px] text-[#C9A96E] transition hover:bg-[#C9A96E] hover:text-[#08080A]"
           >
-            <Download className="h-3 w-3" />
-            <span>US CV</span>
-          </a>
-          <a
-            href={SITE_META.portfolioPdfUrl}
-            download
-            className="inline-flex items-center gap-1.5 rounded-sm bg-[#C9A96E] px-3 py-1.5 font-mono text-[11px] font-medium text-[#08080A] transition hover:bg-[#d8bb83]"
-          >
-            <Download className="h-3 w-3" />
-            <span>Portfolio PDF</span>
+            <span>Book / Inquire</span>
+            <ArrowUpRight className="h-3 w-3" />
           </a>
         </div>
 
@@ -83,24 +112,6 @@ export function Navbar() {
                 <span>{item.label}</span>
               </a>
             ))}
-            <div className="mt-2 flex flex-wrap gap-2 border-t hairline pt-3">
-              <a
-                href={SITE_META.atsResumePdfUrl}
-                download
-                className="inline-flex items-center gap-1.5 rounded-sm border hairline px-3 py-1.5 font-mono text-xs text-[#F2EFE9]"
-              >
-                <Download className="h-3.5 w-3.5" />
-                <span>US CV (PDF)</span>
-              </a>
-              <a
-                href={SITE_META.portfolioPdfUrl}
-                download
-                className="inline-flex items-center gap-1.5 rounded-sm bg-[#C9A96E] px-3 py-1.5 font-mono text-xs font-medium text-[#08080A]"
-              >
-                <Download className="h-3.5 w-3.5" />
-                <span>Portfolio PDF</span>
-              </a>
-            </div>
           </div>
         </div>
       )}

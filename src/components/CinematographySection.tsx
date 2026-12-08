@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Award, Check, Copy, ExternalLink, Film, Maximize2 } from 'lucide-react';
 import { DP_2026_SLATE, DP_FEATURED_PROJECTS } from '../data/portfolio';
 import { LightboxSlide } from './CinemaLightbox';
+import { Reveal } from './Reveal';
 
 interface CinematographySectionProps {
   onOpenLightbox: (slides: LightboxSlide[], startIndex: number) => void;
@@ -31,20 +32,22 @@ export function CinematographySection({ onOpenLightbox }: CinematographySectionP
     <section id="work" className="border-b hairline bg-[#08080A] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         {/* Section Header */}
-        <div className="flex flex-col justify-between gap-6 border-b hairline pb-8 md:flex-row md:items-end">
-          <div>
-            <span className="font-mono text-xs tracking-[0.22em] text-[#C9A96E]">
-              02 — CINEMATOGRAPHY / DIRECTOR OF PHOTOGRAPHY
-            </span>
-            <h2 className="mt-3 font-serif text-4xl font-light text-[#F2EFE9] sm:text-5xl">
-              Selected DP Work
-            </h2>
+        <Reveal variant="up">
+          <div className="flex flex-col justify-between gap-6 border-b hairline pb-8 md:flex-row md:items-end">
+            <div>
+              <span className="font-mono text-xs tracking-[0.22em] text-[#C9A96E]">
+                02 — CINEMATOGRAPHY / DIRECTOR OF PHOTOGRAPHY
+              </span>
+              <h2 className="mt-3 font-serif text-4xl font-light text-[#F2EFE9] sm:text-5xl">
+                Selected DP Work
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-relaxed text-[#96938C]">
+              Productions led as Director of Photography — separated clearly from 1st AC and Camera
+              Operator credits for transparent US employer evaluation.
+            </p>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#96938C]">
-            Productions led as Director of Photography — separated clearly from 1st AC and Camera
-            Operator credits for transparent US employer evaluation.
-          </p>
-        </div>
+        </Reveal>
 
         {/* 2026 UAE Director of Photography Slate */}
         <div className="mt-14">
@@ -62,10 +65,10 @@ export function CinematographySection({ onOpenLightbox }: CinematographySectionP
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {DP_2026_SLATE.map((item, idx) => (
-              <article
-                key={item.id}
-                className="flex flex-col justify-between rounded-sm border hairline bg-[#111115] p-6 transition hover:border-[#C9A96E]/50"
-              >
+              <Reveal key={item.id} variant="up" delay={(idx % 3) * 65} className="h-full">
+                <article
+                  className="flex h-full flex-col justify-between rounded-sm border hairline bg-[#111115] p-6 transition hover:border-[#C9A96E]/50"
+                >
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[11px] text-[#C9A96E]">
@@ -88,13 +91,15 @@ export function CinematographySection({ onOpenLightbox }: CinematographySectionP
                   <span>Role: Director of Photography</span>
                   <span>{item.location.replace('United Arab Emirates', 'UAE')}</span>
                 </div>
-              </article>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
 
         {/* Boy and Girl (2021) — 12 Cinematography Frames */}
-        <div className="mt-20 border-t hairline pt-16">
+        <Reveal variant="up" delay={60}>
+          <div className="mt-20 border-t hairline pt-16">
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <div className="flex items-center gap-2 font-mono text-xs text-[#C9A96E]">
@@ -208,9 +213,11 @@ export function CinematographySection({ onOpenLightbox }: CinematographySectionP
             </div>
           </div>
         </div>
+        </Reveal>
 
         {/* Different Proportions (2016) — International Festival Laurels */}
-        <div className="mt-20 border-t hairline pt-16">
+        <Reveal variant="up" delay={60}>
+          <div className="mt-20 border-t hairline pt-16">
           <div className="grid items-center gap-8 rounded-sm border hairline bg-[#111115] p-6 sm:p-8 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <button
@@ -292,6 +299,7 @@ export function CinematographySection({ onOpenLightbox }: CinematographySectionP
             </div>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

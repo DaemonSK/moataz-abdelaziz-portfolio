@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import { COMMERCIAL_CAMPAIGNS } from '../data/portfolio';
+import { Reveal } from './Reveal';
 
 export function CommercialsSection() {
   const uae2025 = COMMERCIAL_CAMPAIGNS.filter((c) => c.year === '2025');
@@ -9,20 +10,22 @@ export function CommercialsSection() {
   return (
     <section id="commercials" className="border-b hairline bg-[#08080A] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 border-b hairline pb-8 md:flex-row md:items-end">
-          <div>
-            <span className="font-mono text-xs tracking-[0.22em] text-[#C9A96E]">
-              04 — COMMERCIAL & BRANDED CAMPAIGNS
-            </span>
-            <h2 className="mt-3 font-serif text-4xl font-light text-[#F2EFE9] sm:text-5xl">
-              Regional & Global Brand Work
-            </h2>
+        <Reveal variant="up">
+          <div className="flex flex-col justify-between gap-6 border-b hairline pb-8 md:flex-row md:items-end">
+            <div>
+              <span className="font-mono text-xs tracking-[0.22em] text-[#C9A96E]">
+                04 — COMMERCIAL & BRANDED CAMPAIGNS
+              </span>
+              <h2 className="mt-3 font-serif text-4xl font-light text-[#F2EFE9] sm:text-5xl">
+                Regional & Global Brand Work
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-relaxed text-[#96938C]">
+              High-pace agency campaigns and government documentaries across Dubai and Abu Dhabi for
+              M+C Saatchi Middle East, Social Eyez, ICP UAE, and global consumer brands.
+            </p>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#96938C]">
-            High-pace agency campaigns and government documentaries across Dubai and Abu Dhabi for
-            M+C Saatchi Middle East, Social Eyez, ICP UAE, and global consumer brands.
-          </p>
-        </div>
+        </Reveal>
 
         {/* 2025 UAE Focus Puller Commercials */}
         <div className="mt-12">
@@ -34,26 +37,28 @@ export function CommercialsSection() {
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {uae2025.map((c) => (
-              <div
-                key={c.id}
-                className="rounded-sm border hairline bg-[#111115] p-4 transition hover:border-white/20"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <h4 className="font-medium text-[#F2EFE9]">{c.brandOrProject}</h4>
-                  <span className="shrink-0 font-mono text-[10px] text-[#96938C]">{c.year}</span>
+            {uae2025.map((c, idx) => (
+              <Reveal key={c.id} variant="up" delay={(idx % 3) * 55} className="h-full">
+                <div
+                  className="h-full rounded-sm border hairline bg-[#111115] p-4 transition hover:border-white/20"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <h4 className="font-medium text-[#F2EFE9]">{c.brandOrProject}</h4>
+                    <span className="shrink-0 font-mono text-[10px] text-[#96938C]">{c.year}</span>
+                  </div>
+                  <p className="mt-1.5 font-mono text-xs text-[#C9A96E]/90">{c.clientOrAgency}</p>
+                  <p className="mt-2 font-mono text-[11px] text-[#96938C]">
+                    {c.role} · {c.location}
+                  </p>
                 </div>
-                <p className="mt-1.5 font-mono text-xs text-[#C9A96E]/90">{c.clientOrAgency}</p>
-                <p className="mt-2 font-mono text-[11px] text-[#96938C]">
-                  {c.role} · {c.location}
-                </p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
 
         {/* 2024 UAE Documentary & Archive TVCs */}
-        <div className="mt-12 grid gap-8 lg:grid-cols-2">
+        <Reveal variant="up" delay={60}>
+          <div className="mt-12 grid gap-8 lg:grid-cols-2">
           <div>
             <h3 className="mb-4 font-serif text-2xl text-[#F2EFE9]">
               2024 UAE Institutional & Cultural Documentaries
@@ -105,6 +110,7 @@ export function CommercialsSection() {
             </div>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 import { BadgeCheck, Camera, ExternalLink, Lock } from 'lucide-react';
 import { CAMERA_DEPT_CREDITS, NETFLIX_CREDITS } from '../data/portfolio';
 import { LightboxSlide } from './CinemaLightbox';
+import { Reveal } from './Reveal';
 
 interface CameraDepartmentSectionProps {
   onOpenLightbox: (slides: LightboxSlide[], startIndex: number) => void;
@@ -31,20 +32,22 @@ export function CameraDepartmentSection({ onOpenLightbox }: CameraDepartmentSect
     <section id="camera-dept" className="border-b hairline bg-[#0B0B0E] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         {/* Section Header */}
-        <div className="flex flex-col justify-between gap-6 border-b hairline pb-8 md:flex-row md:items-end">
-          <div>
-            <span className="font-mono text-xs tracking-[0.22em] text-[#C9A96E]">
-              03 — CAMERA DEPARTMENT EXPERIENCE
-            </span>
-            <h2 className="mt-3 font-serif text-4xl font-light text-[#F2EFE9] sm:text-5xl">
-              1st AC / Focus Puller & Camera Operator
-            </h2>
+        <Reveal variant="up">
+          <div className="flex flex-col justify-between gap-6 border-b hairline pb-8 md:flex-row md:items-end">
+            <div>
+              <span className="font-mono text-xs tracking-[0.22em] text-[#C9A96E]">
+                03 — CAMERA DEPARTMENT EXPERIENCE
+              </span>
+              <h2 className="mt-3 font-serif text-4xl font-light text-[#F2EFE9] sm:text-5xl">
+                1st AC / Focus Puller & Camera Operator
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-relaxed text-[#96938C]">
+              Technical precision on large-scale Netflix Original productions, feature films, and
+              prime-time television dramas — with verifiable on-screen broadcast credit grabs.
+            </p>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#96938C]">
-            Technical precision on large-scale Netflix Original productions, feature films, and
-            prime-time television dramas — with verifiable on-screen broadcast credit grabs.
-          </p>
-        </div>
+        </Reveal>
 
         {/* Netflix Originals Highlight */}
         <div className="mt-12">
@@ -53,11 +56,11 @@ export function CameraDepartmentSection({ onOpenLightbox }: CameraDepartmentSect
             <span>2025 NETFLIX ORIGINAL PRODUCTIONS</span>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
-            {NETFLIX_CREDITS.map((nx) => (
-              <div
-                key={nx.id}
-                className="flex flex-col justify-between rounded-sm border border-white/15 bg-gradient-to-br from-[#161316] to-[#111115] p-6 sm:p-7"
-              >
+            {NETFLIX_CREDITS.map((nx, idx) => (
+              <Reveal key={nx.id} variant="up" delay={idx * 80} className="h-full">
+                <div
+                  className="flex h-full flex-col justify-between rounded-sm border border-white/15 bg-gradient-to-br from-[#161316] to-[#111115] p-6 sm:p-7 transition hover:border-white/25"
+                >
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="rounded-sm bg-[#E50914]/15 px-2.5 py-1 font-mono text-[11px] font-medium tracking-wider text-[#ff6b73] uppercase">
@@ -78,14 +81,16 @@ export function CameraDepartmentSection({ onOpenLightbox }: CameraDepartmentSect
                   <span>{nx.category}</span>
                   <span>{nx.location}</span>
                 </div>
-              </div>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
 
         {/* Feature Still: The Adventurous Five */}
         {adventurousFive && adventurousFive.stillSrc && (
-          <div className="mt-12 grid items-center gap-8 rounded-sm border hairline bg-[#111115] p-6 sm:p-8 lg:grid-cols-12">
+          <Reveal variant="up" delay={60}>
+            <div className="mt-12 grid items-center gap-8 rounded-sm border hairline bg-[#111115] p-6 sm:p-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <button
                 onClick={() => openCreditProof(adventurousFive)}
@@ -129,25 +134,28 @@ export function CameraDepartmentSection({ onOpenLightbox }: CameraDepartmentSect
               </div>
             </div>
           </div>
+          </Reveal>
         )}
 
         {/* Verified Film & Television Grid */}
         <div className="mt-14">
-          <div className="mb-6 flex items-center justify-between">
-            <h3 className="font-serif text-2xl text-[#F2EFE9]">
-              Feature Films & Television Drama (2012–2024)
-            </h3>
-            <span className="hidden font-mono text-xs text-[#96938C] sm:inline">
-              Click “Verify Credit” to inspect broadcast end-credit screenshots
-            </span>
-          </div>
+          <Reveal variant="fade">
+            <div className="mb-6 flex items-center justify-between">
+              <h3 className="font-serif text-2xl text-[#F2EFE9]">
+                Feature Films & Television Drama (2012–2024)
+              </h3>
+              <span className="hidden font-mono text-xs text-[#96938C] sm:inline">
+                Click “Verify Credit” to inspect broadcast end-credit screenshots
+              </span>
+            </div>
+          </Reveal>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {remainingCredits.map((credit) => (
-              <article
-                key={credit.id}
-                className="flex flex-col justify-between rounded-sm border hairline bg-[#111115] p-5 transition hover:border-white/20"
-              >
+            {remainingCredits.map((credit, idx) => (
+              <Reveal key={credit.id} variant="up" delay={(idx % 3) * 60} className="h-full">
+                <article
+                  className="flex h-full flex-col justify-between rounded-sm border hairline bg-[#111115] p-5 transition hover:border-white/20"
+                >
                 <div>
                   <div className="flex items-start gap-4">
                     {credit.posterSrc && (
@@ -201,7 +209,8 @@ export function CameraDepartmentSection({ onOpenLightbox }: CameraDepartmentSect
                     </a>
                   ))}
                 </div>
-              </article>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>

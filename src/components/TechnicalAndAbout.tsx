@@ -1,5 +1,6 @@
 import { Cpu, GraduationCap, Languages, Wrench } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
+import { Reveal } from './Reveal';
 
 export function TechnicalAndAbout() {
   return (
@@ -7,7 +8,7 @@ export function TechnicalAndAbout() {
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Bio & Education */}
-          <div className="lg:col-span-6">
+          <Reveal variant="up" className="lg:col-span-6">
             <span className="font-mono text-xs tracking-[0.22em] text-[#C9A96E]">
               PROFILE · EDUCATION · WORKFLOWS
             </span>
@@ -51,10 +52,10 @@ export function TechnicalAndAbout() {
                 </ul>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Camera Systems, Competencies & AI Pre-Vis */}
-          <div className="space-y-6 lg:col-span-6">
+          <Reveal variant="up" delay={90} className="space-y-6 lg:col-span-6">
             <div className="rounded-sm border hairline bg-[#111115] p-6">
               <div className="flex items-center gap-2 font-mono text-xs text-[#C9A96E]">
                 <Wrench className="h-4 w-4" />
@@ -106,7 +107,7 @@ export function TechnicalAndAbout() {
                 ))}
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

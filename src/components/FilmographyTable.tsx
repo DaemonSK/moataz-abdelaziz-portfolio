@@ -6,6 +6,7 @@ import {
   FilmographyRow,
 } from '../data/portfolio';
 import { LightboxSlide } from './CinemaLightbox';
+import { Reveal } from './Reveal';
 
 interface FilmographyTableProps {
   onOpenLightbox: (slides: LightboxSlide[], startIndex: number) => void;
@@ -56,19 +57,21 @@ export function FilmographyTable({ onOpenLightbox }: FilmographyTableProps) {
   return (
     <section id="filmography" className="border-b hairline bg-[#0B0B0E] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 border-b hairline pb-8 md:flex-row md:items-end">
-          <div>
-            <span className="font-mono text-xs tracking-[0.22em] text-[#C9A96E]">
-              05 — COMPLETE FILMOGRAPHY & CREDIT INDEX
-            </span>
-            <h2 className="mt-3 font-serif text-4xl font-light text-[#F2EFE9] sm:text-5xl">
-              Verified Production History
-            </h2>
+        <Reveal variant="up">
+          <div className="flex flex-col justify-between gap-6 border-b hairline pb-8 md:flex-row md:items-end">
+            <div>
+              <span className="font-mono text-xs tracking-[0.22em] text-[#C9A96E]">
+                05 — COMPLETE FILMOGRAPHY & CREDIT INDEX
+              </span>
+              <h2 className="mt-3 font-serif text-4xl font-light text-[#F2EFE9] sm:text-5xl">
+                Verified Production History
+              </h2>
+            </div>
+            <p className="font-mono text-xs text-[#96938C]">
+              Showing {filtered.length} of {COMPLETE_FILMOGRAPHY.length} documented credits (2012–2026)
+            </p>
           </div>
-          <p className="font-mono text-xs text-[#96938C]">
-            Showing {filtered.length} of {COMPLETE_FILMOGRAPHY.length} documented credits (2012–2026)
-          </p>
-        </div>
+        </Reveal>
 
         {/* Controls */}
         <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -101,7 +104,8 @@ export function FilmographyTable({ onOpenLightbox }: FilmographyTableProps) {
         </div>
 
         {/* Responsive Table */}
-        <div className="mt-6 overflow-x-auto rounded-sm border hairline bg-[#111115]">
+        <Reveal variant="fade" delay={80}>
+          <div className="mt-6 overflow-x-auto rounded-sm border hairline bg-[#111115]">
           <table className="w-full min-w-[720px] border-collapse text-left">
             <thead>
               <tr className="border-b hairline bg-[#0E0E12] font-mono text-[10px] tracking-widest text-[#96938C] uppercase">
@@ -166,7 +170,8 @@ export function FilmographyTable({ onOpenLightbox }: FilmographyTableProps) {
               )}
             </tbody>
           </table>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

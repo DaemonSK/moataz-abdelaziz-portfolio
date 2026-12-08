@@ -18,6 +18,7 @@
     background-color: #08080A;
     color: #F2EFE9;
     font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
   }
 
   ::-webkit-scrollbar {
@@ -48,7 +49,7 @@
 @keyframes fadeSlow {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -57,5 +58,105 @@
 }
 
 .animate-fade-slow {
-  animation: fadeSlow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeSlow 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes heroDrift {
+  from {
+    transform: scale(1.045);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-frame-active {
+  animation: heroDrift 6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lightboxFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lightboxPanel {
+  from {
+    opacity: 0;
+    transform: scale(0.985) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.lightbox-backdrop {
+  animation: lightboxFade 0.24s ease-out both;
+}
+
+.lightbox-panel {
+  animation: lightboxPanel 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll-triggered editorial reveals (GPU transform + opacity only) */
+.reveal-up {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-fade {
+  opacity: 0;
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+.reveal-fade.is-visible {
+  opacity: 1;
+}
+
+.reveal-line {
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0.2;
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s ease-out;
+  will-change: transform, opacity;
+}
+
+.reveal-line.is-visible {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-up,
+  .reveal-fade,
+  .reveal-line {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-fade-slow,
+  .hero-frame-active,
+  .lightbox-backdrop,
+  .lightbox-panel {
+    animation: none !important;
+  }
 }

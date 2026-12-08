@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Check, Copy, Download, FileText, Instagram, Mail, Phone } from 'lucide-react';
-import { PROFILE, SITE_META } from '../data/portfolio';
+import { ArrowUpRight, Check, Copy, Film, Globe, Instagram, Mail, MapPin, Phone } from 'lucide-react';
+import { PROFILE } from '../data/portfolio';
+import { Reveal } from './Reveal';
 
 export function ContactFooter() {
   const [copied, setCopied] = useState(false);
@@ -15,9 +16,9 @@ export function ContactFooter() {
     <footer id="contact" className="bg-[#060608] pb-14 pt-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <div className="grid gap-10 border-b hairline pb-14 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <Reveal variant="up" className="lg:col-span-6">
             <span className="font-mono text-xs tracking-[0.22em] text-[#C9A96E]">
-              06 — CONTACT & REPRESENTATION DOCUMENTS
+              06 — CONTACT & BOOKING INQUIRIES
             </span>
             <h2 className="mt-3 font-serif text-4xl font-light text-[#F2EFE9] sm:text-5xl">
               Available for US & International Productions
@@ -68,70 +69,75 @@ export function ContactFooter() {
                 </a>
               </div>
             </div>
-          </div>
+          </Reveal>
 
-          {/* Direct Document Downloads */}
-          <div className="lg:col-span-6">
+          {/* Direct Booking & Production Overview */}
+          <Reveal variant="up" delay={100} className="lg:col-span-6">
             <div className="rounded-sm border hairline bg-[#111115] p-6 sm:p-8">
               <p className="font-mono text-xs tracking-widest text-[#C9A96E] uppercase">
-                Application & Producer Package
+                Production & Representation Profile
               </p>
               <p className="mt-2 text-sm text-[#96938C]">
-                Download Moataz Abdelaziz’s synchronized editorial lookbook and US-standard ATS
-                resume directly.
+                Direct booking contact for narrative features, television drama, live broadcast, and
+                commercial campaigns.
               </p>
 
-              <div className="mt-6 space-y-3">
-                <a
-                  href={SITE_META.portfolioPdfUrl}
-                  download
-                  className="flex items-center justify-between rounded-sm bg-[#C9A96E] px-5 py-3.5 text-[#08080A] transition hover:bg-[#d8bb83]"
-                >
+              <div className="mt-6 space-y-4 border-t hairline pt-5 text-xs">
+                <div className="flex items-start gap-3">
+                  <Film className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A96E]" />
                   <div>
-                    <p className="font-mono text-xs font-semibold uppercase">
-                      Editorial Cinematography Portfolio (PDF)
+                    <p className="font-mono text-[10px] tracking-wider text-[#96938C] uppercase">
+                      Available Roles
                     </p>
-                    <p className="mt-0.5 text-xs opacity-80">
-                      14-page widescreen visual deck with clickable verification links
+                    <p className="mt-0.5 text-sm text-[#F2EFE9]">
+                      Director of Photography (DP) · Camera Operator · 1st AC / Focus Puller
                     </p>
                   </div>
-                  <Download className="h-4 w-4 shrink-0" />
-                </a>
+                </div>
 
-                <a
-                  href={SITE_META.atsResumePdfUrl}
-                  download
-                  className="flex items-center justify-between rounded-sm border hairline bg-[#08080A] px-5 py-3.5 text-[#F2EFE9] transition hover:border-[#C9A96E]"
-                >
+                <div className="flex items-start gap-3">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A96E]" />
                   <div>
-                    <p className="font-mono text-xs font-medium uppercase">
-                      US ATS-Optimized Resume (PDF)
+                    <p className="font-mono text-[10px] tracking-wider text-[#96938C] uppercase">
+                      Base Location
                     </p>
-                    <p className="mt-0.5 text-xs text-[#96938C]">
-                      2-page US Letter format · Clean single-column parser layout
-                    </p>
+                    <p className="mt-0.5 text-sm text-[#F2EFE9]">{PROFILE.location}</p>
                   </div>
-                  <FileText className="h-4 w-4 shrink-0 text-[#C9A96E]" />
-                </a>
+                </div>
 
-                <a
-                  href={SITE_META.atsResumeDocxUrl}
-                  download
-                  className="flex items-center justify-between rounded-sm border hairline bg-[#08080A] px-5 py-3.5 text-[#F2EFE9] transition hover:border-[#C9A96E]"
-                >
+                <div className="flex items-start gap-3">
+                  <Globe className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A96E]" />
                   <div>
-                    <p className="font-mono text-xs font-medium uppercase">
-                      US ATS-Optimized Resume (DOCX)
+                    <p className="font-mono text-[10px] tracking-wider text-[#96938C] uppercase">
+                      Production Markets
                     </p>
-                    <p className="mt-0.5 text-xs text-[#96938C]">
-                      Editable Word document for Workday / Greenhouse / Lever portals
+                    <p className="mt-0.5 text-sm text-[#F2EFE9]">
+                      United States (Open to Relocation) · UAE · Saudi Arabia · Egypt
                     </p>
                   </div>
-                  <Download className="h-4 w-4 shrink-0 text-[#96938C]" />
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-3 border-t hairline pt-5">
+                <a
+                  href={`mailto:${PROFILE.email}?subject=Production%20Inquiry%20%E2%80%94%20Moataz%20Abdelaziz`}
+                  className="inline-flex items-center gap-2 rounded-sm bg-[#C9A96E] px-5 py-2.5 font-mono text-xs font-semibold text-[#08080A] uppercase transition hover:bg-[#d8bb83]"
+                >
+                  <span>Send Direct Inquiry</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href={PROFILE.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-sm border hairline bg-[#08080A] px-4 py-2.5 font-mono text-xs text-[#F2EFE9] transition hover:border-[#C9A96E] hover:text-[#C9A96E]"
+                >
+                  <Instagram className="h-3.5 w-3.5" />
+                  <span>@moataz.aziz8</span>
                 </a>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-4 font-mono text-[11px] text-[#96938C] sm:flex-row sm:items-center">

@@ -84,9 +84,6 @@ export interface FilmographyRow {
 
 export const SITE_META = {
   siteUrl: 'https://moataz-abdelaziz-portfolio.azizcinema.workers.dev',
-  portfolioPdfUrl: '/downloads/Moataz_Abdelaziz_Cinematography_Portfolio.pdf',
-  atsResumePdfUrl: '/downloads/Moataz_Abdelaziz_Cinematographer_Resume_ATS.pdf',
-  atsResumeDocxUrl: '/downloads/Moataz_Abdelaziz_Cinematographer_Resume_ATS.docx',
 };
 
 export const PROFILE = {
@@ -419,7 +416,7 @@ export const CAMERA_DEPT_CREDITS: CameraCredit[] = [
     category: 'Television Series',
     director: 'Hassan Ellbalasy',
     author: 'Mahmoud Haggag',
-    productionOrNetwork: 'United Media Services / Shahid',
+    productionOrNetwork: 'Shahid',
     location: 'Cairo, Egypt',
     posterSrc: '/media/posters/secret-file-poster.webp',
     creditProofSrc: '/media/credits/secret-file-credit.webp',
@@ -440,7 +437,7 @@ export const CAMERA_DEPT_CREDITS: CameraCredit[] = [
     category: 'Television Series',
     director: 'Eslam Khairy',
     author: 'Moustafa Saqr, Mohamed Ezz Eldin, Karim Youssef, Ibrahim Khattab',
-    productionOrNetwork: 'E-Producers / Shahid',
+    productionOrNetwork: 'Shahid',
     location: 'Cairo, Egypt',
     posterSrc: '/media/posters/gamgoum-poster.webp',
     creditProofSrc: '/media/credits/gamgoum-credit.webp',

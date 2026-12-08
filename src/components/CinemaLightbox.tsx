@@ -48,7 +48,7 @@ export function CinemaLightbox({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col bg-[#050507]/95 backdrop-blur-md"
+      className="lightbox-backdrop fixed inset-0 z-50 flex flex-col bg-[#050507]/95 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-label={current.title}
@@ -90,7 +90,7 @@ export function CinemaLightbox({
         <img
           src={current.src}
           alt={current.caption}
-          className="max-h-[72vh] max-w-full rounded-sm border hairline object-contain shadow-2xl"
+          className="lightbox-panel max-h-[72vh] max-w-full rounded-sm border hairline object-contain shadow-2xl"
         />
 
         {hasMultiple && (
