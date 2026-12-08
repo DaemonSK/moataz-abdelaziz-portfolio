@@ -83,7 +83,7 @@ export interface FilmographyRow {
 }
 
 export const SITE_META = {
-  siteUrl: '',
+  siteUrl: 'https://moataz-abdelaziz-portfolio.azizcinema.workers.dev',
   portfolioPdfUrl: '/downloads/Moataz_Abdelaziz_Cinematography_Portfolio.pdf',
   atsResumePdfUrl: '/downloads/Moataz_Abdelaziz_Cinematographer_Resume_ATS.pdf',
   atsResumeDocxUrl: '/downloads/Moataz_Abdelaziz_Cinematographer_Resume_ATS.docx',
