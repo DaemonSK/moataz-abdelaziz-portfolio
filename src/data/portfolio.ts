@@ -90,6 +90,7 @@ export const PROFILE = {
   name: 'Moataz Abdelaziz',
   shortName: 'Moataz',
   arabicCreditName: 'معتز عبد العزيز',
+  portraitSrc: '/media/portrait/moataz-abdelaziz.webp',
   headline: 'Cinematographer | Director of Photography | Camera Department Professional',
   location: 'Dubai, United Arab Emirates',
   availability: 'Available for US & International Opportunities',
@@ -322,9 +323,11 @@ export const NETFLIX_CREDITS: CameraCredit[] = [
     category: 'Feature Film',
     productionOrNetwork: 'Netflix Original · Ideation Studios',
     location: 'Riyadh, Saudi Arabia',
-    statusNote: 'Unreleased · Under NDA',
+    statusNote: 'Released · Netflix',
     isNetflixOriginal: true,
-    links: [],
+    links: [
+      { label: 'IMDb', url: 'https://www.imdb.com/title/tt43738050/' },
+    ],
   },
   {
     id: 'love-is-blind-habibi-s2',
@@ -335,9 +338,14 @@ export const NETFLIX_CREDITS: CameraCredit[] = [
     category: 'Television Series',
     productionOrNetwork: 'Netflix Original · Unscripted Reality Series',
     location: 'Dubai, United Arab Emirates',
-    statusNote: 'Unreleased · Under NDA',
+    statusNote: 'Released · Netflix',
     isNetflixOriginal: true,
-    links: [],
+    links: [
+      {
+        label: 'IMDb (Season 2)',
+        url: 'https://www.imdb.com/title/tt31408266/episodes/?season=2&ref_=tt_eps_sn_2',
+      },
+    ],
   },
 ];
 

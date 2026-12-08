@@ -4,9 +4,15 @@ interface CountUpProps {
   target: number;
   suffix?: string;
   duration?: number;
+  startWhen?: boolean;
 }
 
-export function CountUp({ target, suffix = '', duration = 1100 }: CountUpProps) {
+export function CountUp({
+  target,
+  suffix = '',
+  duration = 1100,
+  startWhen,
+}: CountUpProps) {
   const ref = useRef<HTMLSpanElement | null>(null);
   const [reduced] = useState(() => {
     if (typeof window === 'undefined') return true;
@@ -17,12 +23,6 @@ export function CountUp({ target, suffix = '', duration = 1100 }: CountUpProps) 
 
   useEffect(() => {
     if (reduced) {
-      setValue(target);
-      return;
-    }
-
-    const node = ref.current;
-    if (!node || typeof IntersectionObserver === 'undefined') {
       setValue(target);
       return;
     }
@@ -49,6 +49,19 @@ export function CountUp({ target, suffix = '', duration = 1100 }: CountUpProps) 
       rafId = window.requestAnimationFrame(step);
     };
 
+    if (startWhen !== undefined) {
+      if (startWhen) runAnimation();
+      return () => {
+        if (rafId) window.cancelAnimationFrame(rafId);
+      };
+    }
+
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setValue(target);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -67,7 +80,7 @@ export function CountUp({ target, suffix = '', duration = 1100 }: CountUpProps) 
       observer.disconnect();
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [target, duration, reduced]);
+  }, [target, duration, reduced, startWhen]);
 
   return (
     <span ref={ref}>

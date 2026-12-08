@@ -105,7 +105,7 @@ export function CinematographySection({ onOpenLightbox }: CinematographySectionP
         <Reveal variant="up" delay={60}>
           <div className="mt-20 border-t hairline pt-16">
           <div className="grid gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-4">
+            <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
               <div className="flex items-center gap-2 font-mono text-xs text-[#C9A96E]">
                 <Film className="h-3.5 w-3.5" />
                 <span>{boyAndGirl.year} · MINI-DRAMA</span>

@@ -10,7 +10,10 @@ MEDIA_DIR = r"d:\Antigravity projects\hager uncle project\portfolio-site\public\
 DELIVERABLES_DIR = r"d:\Antigravity projects\hager uncle project\deliverables"
 
 PDF_NAME = "Moataz_Abdelaziz_Cinematography_Portfolio.pdf"
-SITE_URL = os.environ.get("PORTFOLIO_SITE_URL", "").strip()
+SITE_URL = os.environ.get(
+    "PORTFOLIO_SITE_URL",
+    "https://moataz-abdelaziz-portfolio.azizcinema.workers.dev",
+).strip()
 TMP_JPG_DIR = None
 
 
@@ -267,11 +270,16 @@ def build_html() -> str:
           Distinct separation of roles: leading lighting, framing, and visual direction as Director of Photography on 2026 Abu Dhabi &amp; Dubai institutional campaigns and narrative drama, paired with technical command as 1st AC / Focus Puller and Camera Operator on Netflix Originals and prime-time series.
         </p>
       </div>
-      <div class="card">
-        <div class="mono gold" style="font-size:8pt; letter-spacing:0.16em; margin-bottom:6px;">EDUCATION &amp; LANGUAGES</div>
-        <div style="font-size:10.5pt; font-weight:600;">Bachelor’s Degree in Filmmaking and Cinematography</div>
-        <div class="muted" style="font-size:9.5pt; margin-top:2px;">Egyptian Academy of Arts — High Cinema Institute (Dept. of Cinematography) · Graduated May 2019</div>
-        <div style="font-size:9.5pt; margin-top:8px;"><strong>Languages:</strong> Arabic (Native) &nbsp;|&nbsp; English (Upper-Intermediate B2)</div>
+      <div style="display:flex; gap:14px; align-items:stretch;">
+        <div style="width:1.38in; height:1.42in; shrink:0; flex-shrink:0; border:1px solid rgba(201,169,110,0.4); border-radius:2px; overflow:hidden; background:#08080A;">
+          <img style="width:100%; height:100%; object-fit:cover; object-position:center top; display:block;" src="{m('portrait/moataz-abdelaziz.webp')}" />
+        </div>
+        <div class="card" style="flex:1;">
+          <div class="mono gold" style="font-size:8pt; letter-spacing:0.16em; margin-bottom:6px;">EDUCATION &amp; LANGUAGES</div>
+          <div style="font-size:10.2pt; font-weight:600;">Bachelor’s Degree in Filmmaking and Cinematography</div>
+          <div class="muted" style="font-size:9pt; margin-top:2px;">Egyptian Academy of Arts — High Cinema Institute · Graduated May 2019</div>
+          <div style="font-size:9pt; margin-top:7px;"><strong>Languages:</strong> Arabic (Native) &nbsp;|&nbsp; English (Upper-Intermediate B2)</div>
+        </div>
       </div>
     </div>
     <div style="grid-column:span 6; display:flex; flex-direction:column; gap:14px;">
@@ -459,31 +467,41 @@ def build_html() -> str:
       First Assistant Camera (1st AC / Focus Puller) across scripted feature and unscripted multi-camera reality environments in Saudi Arabia and the UAE.
     </p>
     <div class="grid-2" style="gap:22px;">
-      <div class="card" style="padding:28px; border-color:rgba(229,9,20,0.35);">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span class="mono" style="background:rgba(229,9,20,0.18); color:#ff6b73; padding:4px 10px; font-size:8.5pt;">NETFLIX ORIGINAL</span>
-          <span class="mono muted" style="font-size:8.5pt;">UNRELEASED · UNDER NDA</span>
+      <div class="card" style="padding:28px; border-color:rgba(229,9,20,0.35); display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="mono" style="background:rgba(229,9,20,0.18); color:#ff6b73; padding:4px 10px; font-size:8.5pt;">NETFLIX ORIGINAL</span>
+            <span class="mono gold" style="font-size:8.5pt;">RELEASED · NETFLIX</span>
+          </div>
+          <h3 class="serif" style="font-size:30pt; margin:20px 0 8px 0;">Almahaytia</h3>
+          <div class="mono gold" style="font-size:10pt;">Role: Focus Puller (1st AC) · 2025</div>
+          <p class="muted" style="font-size:10pt; margin-top:14px; line-height:1.6;">
+            <strong>Production House:</strong> Ideation Studios<br/>
+            <strong>Location:</strong> Riyadh, Saudi Arabia<br/>
+            <strong>Format:</strong> Feature Film
+          </p>
         </div>
-        <h3 class="serif" style="font-size:30pt; margin:20px 0 8px 0;">Almahaytia</h3>
-        <div class="mono gold" style="font-size:10pt;">Role: Focus Puller (1st AC) · 2025</div>
-        <p class="muted" style="font-size:10pt; margin-top:14px; line-height:1.6;">
-          <strong>Production House:</strong> Ideation Studios<br/>
-          <strong>Location:</strong> Riyadh, Saudi Arabia<br/>
-          <strong>Format:</strong> Feature Film
-        </p>
+        <div style="margin-top:14px;">
+          <a class="btn-link mono" href="https://www.imdb.com/title/tt43738050/">IMDb (tt43738050) ↗</a>
+        </div>
       </div>
-      <div class="card" style="padding:28px; border-color:rgba(229,9,20,0.35);">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span class="mono" style="background:rgba(229,9,20,0.18); color:#ff6b73; padding:4px 10px; font-size:8.5pt;">NETFLIX ORIGINAL</span>
-          <span class="mono muted" style="font-size:8.5pt;">UNRELEASED · UNDER NDA</span>
+      <div class="card" style="padding:28px; border-color:rgba(229,9,20,0.35); display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="mono" style="background:rgba(229,9,20,0.18); color:#ff6b73; padding:4px 10px; font-size:8.5pt;">NETFLIX ORIGINAL</span>
+            <span class="mono gold" style="font-size:8.5pt;">RELEASED · NETFLIX</span>
+          </div>
+          <h3 class="serif" style="font-size:30pt; margin:20px 0 8px 0;">Love Is Blind: Habibi — Season 2</h3>
+          <div class="mono gold" style="font-size:10pt;">Role: Focus Puller (1st AC) · 2025</div>
+          <p class="muted" style="font-size:10pt; margin-top:14px; line-height:1.6;">
+            <strong>Format:</strong> Unscripted Multi-Camera Reality Series<br/>
+            <strong>Location:</strong> Dubai, United Arab Emirates<br/>
+            <strong>Scope:</strong> Multi-camera focus pulling in live unscripted setups
+          </p>
         </div>
-        <h3 class="serif" style="font-size:30pt; margin:20px 0 8px 0;">Love Is Blind: Habibi — Season 2</h3>
-        <div class="mono gold" style="font-size:10pt;">Role: Focus Puller (1st AC) · 2025</div>
-        <p class="muted" style="font-size:10pt; margin-top:14px; line-height:1.6;">
-          <strong>Format:</strong> Unscripted Multi-Camera Reality Series<br/>
-          <strong>Location:</strong> Dubai, United Arab Emirates<br/>
-          <strong>Scope:</strong> Multi-camera focus pulling in live unscripted setups
-        </p>
+        <div style="margin-top:14px;">
+          <a class="btn-link mono" href="https://www.imdb.com/title/tt31408266/episodes/?season=2&ref_=tt_eps_sn_2">IMDb Season 2 (tt31408266) ↗</a>
+        </div>
       </div>
     </div>
   </div>
@@ -742,8 +760,10 @@ def build_html() -> str:
         {site_chip}
       </div>
     </div>
-    <div style="grid-column:span 5; height:4.4in;">
-      <img class="frame-box" src="{m('dp/boy-and-girl-10.webp')}" />
+    <div style="grid-column:span 5; display:flex; align-items:center; justify-content:center;">
+      <div style="width:4.2in; height:4.25in; border:1px solid rgba(201,169,110,0.32); border-radius:2px; overflow:hidden; background:#08080A;">
+        <img style="width:100%; height:100%; object-fit:cover; object-position:center top; display:block;" src="{m('portrait/moataz-abdelaziz.webp')}" />
+      </div>
     </div>
   </div>
   <div class="footerbar mono"><span>MOATAZ ABDELAZIZ — CINEMATOGRAPHER &amp; DIRECTOR OF PHOTOGRAPHY</span><span>14 / 14</span></div>

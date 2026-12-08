@@ -75,13 +75,23 @@ export function ContactFooter() {
           {/* Direct Booking & Production Overview */}
           <Reveal variant="up" delay={100} className="lg:col-span-6">
             <SpotlightCard className="rounded-sm border hairline bg-[#111115] p-6 sm:p-8 hover:border-white/20">
-              <p className="font-mono text-xs tracking-widest text-[#C9A96E] uppercase">
-                Production & Representation Profile
-              </p>
-              <p className="mt-2 text-sm text-[#96938C]">
-                Direct booking contact for narrative features, television drama, live broadcast, and
-                commercial campaigns.
-              </p>
+              <div className="flex items-center gap-4">
+                <img
+                  src={PROFILE.portraitSrc}
+                  alt={PROFILE.name}
+                  loading="lazy"
+                  className="h-14 w-14 shrink-0 rounded-full border border-[#C9A96E]/45 object-cover object-top"
+                />
+                <div>
+                  <p className="font-mono text-xs tracking-widest text-[#C9A96E] uppercase">
+                    Production & Representation Profile
+                  </p>
+                  <p className="mt-1 text-sm text-[#96938C]">
+                    Direct booking contact for narrative features, television drama, live broadcast,
+                    and commercial campaigns.
+                  </p>
+                </div>
+              </div>
 
               <div className="mt-6 space-y-4 border-t hairline pt-5 text-xs">
                 <div className="flex items-start gap-3">

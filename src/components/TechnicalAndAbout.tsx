@@ -10,12 +10,27 @@ export function TechnicalAndAbout() {
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Bio & Education */}
           <Reveal variant="up" className="lg:col-span-6">
-            <span className="font-mono text-xs tracking-[0.22em] text-[#C9A96E]">
-              PROFILE · EDUCATION · WORKFLOWS
-            </span>
-            <h2 className="mt-3 font-serif text-4xl font-light text-[#F2EFE9]">
-              Background & Craft
-            </h2>
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <span className="font-mono text-xs tracking-[0.22em] text-[#C9A96E]">
+                  PROFILE · EDUCATION · WORKFLOWS
+                </span>
+                <h2 className="mt-3 font-serif text-4xl font-light text-[#F2EFE9]">
+                  Background & Craft
+                </h2>
+              </div>
+
+              <Reveal variant="curtain" delay={80} className="shrink-0">
+                <figure className="overflow-hidden rounded-sm border border-[#C9A96E]/35 bg-[#111115] p-1">
+                  <img
+                    src={PROFILE.portraitSrc}
+                    alt={`${PROFILE.name} — Director of Photography`}
+                    loading="lazy"
+                    className="curtain-media h-28 w-28 object-cover object-top sm:h-32 sm:w-32"
+                  />
+                </figure>
+              </Reveal>
+            </div>
 
             <div className="mt-6 space-y-4 text-sm leading-relaxed text-[#96938C]">
               {PROFILE.bioParagraphs.map((p) => (

@@ -21,6 +21,11 @@
     scroll-behavior: smooth;
   }
 
+  section[id],
+  footer[id] {
+    scroll-margin-top: 57px;
+  }
+
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -168,6 +173,22 @@
   animation: rowFade 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes scrollCue {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+    opacity: 1;
+  }
+}
+
+.scroll-cue {
+  animation: scrollCue 2.2s ease-in-out infinite;
+}
+
 /* Scroll-triggered editorial reveals (GPU transform + opacity + clip-path) */
 .reveal-up {
   opacity: 0;
@@ -288,7 +309,8 @@
   .ambient-glow,
   .lightbox-backdrop,
   .lightbox-panel,
-  .row-fade {
+  .row-fade,
+  .scroll-cue {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

@@ -1,4 +1,4 @@
-import { BadgeCheck, Camera, ExternalLink, Lock } from 'lucide-react';
+import { BadgeCheck, Camera, CheckCircle2, ExternalLink } from 'lucide-react';
 import { CAMERA_DEPT_CREDITS, NETFLIX_CREDITS } from '../data/portfolio';
 import { LightboxSlide } from './CinemaLightbox';
 import { ParallaxFrame } from './ParallaxFrame';
@@ -69,8 +69,8 @@ export function CameraDepartmentSection({ onOpenLightbox }: CameraDepartmentSect
                     <span className="rounded-sm bg-[#E50914]/15 px-2.5 py-1 font-mono text-[11px] font-medium tracking-wider text-[#ff6b73] uppercase">
                       Netflix Original
                     </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#96938C]">
-                      <Lock className="h-3 w-3 text-[#C9A96E]" />
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#C9A96E]">
+                      <CheckCircle2 className="h-3 w-3 text-[#C9A96E]" />
                       {nx.statusNote}
                     </span>
                   </div>
@@ -80,9 +80,22 @@ export function CameraDepartmentSection({ onOpenLightbox }: CameraDepartmentSect
                   </p>
                   <p className="mt-3 text-sm text-[#96938C]">{nx.productionOrNetwork}</p>
                 </div>
-                <div className="mt-6 flex items-center justify-between border-t hairline pt-4 font-mono text-[11px] text-[#96938C]">
-                  <span>{nx.category}</span>
-                  <span>{nx.location}</span>
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t hairline pt-4 font-mono text-[11px] text-[#96938C]">
+                  <span>
+                    {nx.category} · {nx.location}
+                  </span>
+                  {nx.links.map((lk) => (
+                    <a
+                      key={lk.url}
+                      href={lk.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 rounded-sm border hairline px-2.5 py-1 text-[#F2EFE9] transition hover:border-[#C9A96E] hover:text-[#C9A96E]"
+                    >
+                      <span>{lk.label}</span>
+                      <ExternalLink className="h-2.5 w-2.5" />
+                    </a>
+                  ))}
                 </div>
                 </SpotlightCard>
               </Reveal>
