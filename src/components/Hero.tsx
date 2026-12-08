@@ -1,0 +1,147 @@
+import { useEffect, useState } from 'react';
+import { ArrowDownRight, Download, MapPin } from 'lucide-react';
+import { HERO_FRAMES, PROFILE, SITE_META } from '../data/portfolio';
+
+export function Hero() {
+  const [frameIdx, setFrameIdx] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setFrameIdx((prev) => (prev + 1) % HERO_FRAMES.length);
+    }, 5500);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const current = HERO_FRAMES[frameIdx];
+
+  return (
+    <section id="top" className="relative overflow-hidden border-b hairline bg-[#08080A]">
+      {/* Background Cinema Frame Showcase */}
+      <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-8 sm:pb-24 sm:pt-14">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-xs tracking-[0.22em] text-[#C9A96E]">01 — COVER</span>
+            <span className="h-px w-8 bg-white/15" />
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#96938C]">
+              <MapPin className="h-3 w-3 text-[#C9A96E]" />
+              {PROFILE.location} · {PROFILE.availability}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {HERO_FRAMES.map((frame, i) => (
+              <button
+                key={frame.src}
+                onClick={() => setFrameIdx(i)}
+                className={`h-1.5 rounded-full transition-all ${
+                  i === frameIdx ? 'w-7 bg-[#C9A96E]' : 'w-2 bg-white/20 hover:bg-white/40'
+                }`}
+                aria-label={`Show cover frame ${i + 1}: ${frame.project}`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Main Hero Split Layout */}
+        <div className="grid items-end gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="font-mono text-[11px] tracking-[0.22em] text-[#C9A96E] uppercase">
+              Director of Photography · 1st AC · Camera Operator
+            </p>
+            <h1 className="mt-4 font-serif text-5xl font-light leading-[0.96] tracking-tight text-[#F2EFE9] sm:text-7xl">
+              Moataz
+              <br />
+              Abdelaziz
+            </h1>
+            <p className="mt-6 max-w-md text-sm leading-relaxed text-[#96938C] sm:text-base">
+              {PROFILE.bioParagraphs[0]}
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#work"
+                className="inline-flex items-center gap-2 rounded-sm bg-[#F2EFE9] px-5 py-2.5 text-xs font-medium tracking-wider text-[#08080A] uppercase transition hover:bg-[#C9A96E]"
+              >
+                <span>Explore DP Work</span>
+                <ArrowDownRight className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href={SITE_META.portfolioPdfUrl}
+                download
+                className="inline-flex items-center gap-2 rounded-sm border hairline bg-[#111115] px-4 py-2.5 font-mono text-xs text-[#F2EFE9] transition hover:border-[#C9A96E] hover:text-[#C9A96E]"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>Editorial Portfolio PDF</span>
+              </a>
+              <a
+                href={SITE_META.atsResumePdfUrl}
+                download
+                className="inline-flex items-center gap-2 rounded-sm border hairline px-4 py-2.5 font-mono text-xs text-[#96938C] transition hover:border-[#C9A96E] hover:text-[#F2EFE9]"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>US ATS Resume</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="relative aspect-video w-full overflow-hidden rounded-sm border hairline bg-[#111115] shadow-2xl">
+              {HERO_FRAMES.map((frame, i) => (
+                <img
+                  key={frame.src}
+                  src={frame.src}
+                  alt={`${frame.project} (${frame.year}) — ${frame.role}`}
+                  className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+                    i === frameIdx ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              ))}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080A]/90 via-transparent to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between p-4 sm:p-6">
+                <div>
+                  <span className="font-mono text-[10px] tracking-[0.2em] text-[#C9A96E] uppercase">
+                    {current.role} · {current.year}
+                  </span>
+                  <p className="mt-0.5 font-serif text-xl text-[#F2EFE9] sm:text-2xl">
+                    {current.project}
+                  </p>
+                </div>
+                <span className="hidden font-mono text-[11px] text-[#96938C] sm:inline">
+                  FRAME {String(frameIdx + 1).padStart(2, '0')} / {String(HERO_FRAMES.length).padStart(2, '0')}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Verified Highlights Strip */}
+        <div className="mt-12 grid grid-cols-2 gap-4 border-t hairline pt-8 sm:grid-cols-4">
+          <div>
+            <p className="font-serif text-3xl text-[#F2EFE9]">{PROFILE.yearsExperience}</p>
+            <p className="mt-1 font-mono text-[11px] tracking-wider text-[#96938C] uppercase">
+              Years On Set (UAE · KSA · Egypt)
+            </p>
+          </div>
+          <div>
+            <p className="font-serif text-3xl text-[#F2EFE9]">5 DP Credits</p>
+            <p className="mt-1 font-mono text-[11px] tracking-wider text-[#96938C] uppercase">
+              2026 Abu Dhabi & Dubai Slate
+            </p>
+          </div>
+          <div>
+            <p className="font-serif text-3xl text-[#F2EFE9]">2 Netflix</p>
+            <p className="mt-1 font-mono text-[11px] tracking-wider text-[#96938C] uppercase">
+              Original Productions (2025 1st AC)
+            </p>
+          </div>
+          <div>
+            <p className="font-serif text-3xl text-[#F2EFE9]">RGU Nominee</p>
+            <p className="mt-1 font-mono text-[11px] tracking-wider text-[#96938C] uppercase">
+              Belmont Filmhouse, Scotland
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
