@@ -1,6 +1,6 @@
 import { ReactNode, useEffect, useRef, useState } from 'react';
 
-export type RevealVariant = 'up' | 'fade' | 'line';
+export type RevealVariant = 'up' | 'fade' | 'line' | 'curtain';
 
 interface RevealProps {
   children?: ReactNode;
@@ -52,6 +52,8 @@ export function Reveal({
   const variantClass =
     variant === 'line'
       ? 'reveal-line'
+      : variant === 'curtain'
+      ? 'reveal-curtain'
       : variant === 'fade'
       ? 'reveal-fade'
       : 'reveal-up';

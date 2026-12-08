@@ -58,7 +58,7 @@ export function FilmographyTable({ onOpenLightbox }: FilmographyTableProps) {
     <section id="filmography" className="border-b hairline bg-[#0B0B0E] py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <Reveal variant="up">
-          <div className="flex flex-col justify-between gap-6 border-b hairline pb-8 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-6 pb-8 md:flex-row md:items-end">
             <div>
               <span className="font-mono text-xs tracking-[0.22em] text-[#C9A96E]">
                 05 — COMPLETE FILMOGRAPHY & CREDIT INDEX
@@ -72,6 +72,7 @@ export function FilmographyTable({ onOpenLightbox }: FilmographyTableProps) {
             </p>
           </div>
         </Reveal>
+        <Reveal variant="line" className="h-px w-full bg-white/10" />
 
         {/* Controls */}
         <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -118,8 +119,12 @@ export function FilmographyTable({ onOpenLightbox }: FilmographyTableProps) {
               </tr>
             </thead>
             <tbody className="divide-y divide-white/[0.06] text-xs">
-              {filtered.map((row) => (
-                <tr key={row.id} className="transition hover:bg-white/[0.02]">
+              {filtered.map((row, idx) => (
+                <tr
+                  key={`${roleFilter}-${row.id}`}
+                  className="row-fade transition hover:bg-white/[0.02]"
+                  style={{ animationDelay: `${Math.min(idx * 16, 200)}ms` }}
+                >
                   <td className="px-4 py-3.5 font-mono text-[#C9A96E]">{row.year}</td>
                   <td className="px-4 py-3.5">
                     <span className="font-medium text-[#F2EFE9]">{row.title}</span>

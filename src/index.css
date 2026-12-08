@@ -61,6 +61,27 @@
   animation: fadeSlow 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes lineRise {
+  from {
+    transform: translate3d(0, 108%, 0);
+    opacity: 0.25;
+  }
+  to {
+    transform: translate3d(0, 0%, 0);
+    opacity: 1;
+  }
+}
+
+.mask-line-outer {
+  display: block;
+  overflow: hidden;
+}
+
+.mask-line-inner {
+  display: inline-block;
+  animation: lineRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @keyframes heroDrift {
   from {
     transform: scale(1.045);
@@ -72,6 +93,36 @@
 
 .hero-frame-active {
   animation: heroDrift 6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes reelFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-reel-fill {
+  transform-origin: left center;
+  animation: reelFill 5.5s linear forwards;
+}
+
+@keyframes ambientPulse {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.06) translate3d(-10px, 6px, 0);
+  }
+}
+
+.ambient-glow {
+  animation: ambientPulse 10s ease-in-out infinite;
 }
 
 @keyframes lightboxFade {
@@ -102,13 +153,28 @@
   animation: lightboxPanel 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Scroll-triggered editorial reveals (GPU transform + opacity only) */
+@keyframes rowFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.row-fade {
+  animation: rowFade 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll-triggered editorial reveals (GPU transform + opacity + clip-path) */
 .reveal-up {
   opacity: 0;
   transform: translate3d(0, 18px, 0);
   transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
@@ -132,7 +198,7 @@
   transform-origin: left center;
   opacity: 0.2;
   transition:
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.6s ease-out;
   will-change: transform, opacity;
 }
@@ -142,21 +208,92 @@
   opacity: 1;
 }
 
+.reveal-curtain {
+  opacity: 0;
+  clip-path: inset(10% 0% 0% 0%);
+  transform: translate3d(0, 14px, 0);
+  transition:
+    clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: clip-path, opacity, transform;
+}
+
+.reveal-curtain.is-visible {
+  opacity: 1;
+  clip-path: inset(0% 0% 0% 0%);
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-curtain .curtain-media {
+  transform: scale(1.06);
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-curtain.is-visible .curtain-media {
+  transform: scale(1);
+}
+
+/* Cursor-tracked warm tungsten card spotlight */
+.spotlight-card {
+  position: relative;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(201, 169, 110, 0.1),
+    transparent 65%
+  );
+  transition: opacity 0.35s ease;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover {
+    transform: translate3d(0, -3px, 0);
+  }
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .reveal-up,
   .reveal-fade,
-  .reveal-line {
+  .reveal-line,
+  .reveal-curtain,
+  .reveal-curtain .curtain-media {
     opacity: 1 !important;
+    clip-path: none !important;
     transform: none !important;
     transition: none !important;
   }
   .animate-fade-slow,
+  .mask-line-inner,
   .hero-frame-active,
+  .hero-reel-fill,
+  .ambient-glow,
   .lightbox-backdrop,
-  .lightbox-panel {
+  .lightbox-panel,
+  .row-fade {
     animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .spotlight-card:hover {
+    transform: none !important;
   }
 }

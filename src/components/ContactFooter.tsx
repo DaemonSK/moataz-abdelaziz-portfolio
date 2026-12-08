@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Film, Globe, Instagram, Mail, MapPin, Phone } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { Reveal } from './Reveal';
+import { SpotlightCard } from './SpotlightCard';
 
 export function ContactFooter() {
   const [copied, setCopied] = useState(false);
@@ -15,7 +16,7 @@ export function ContactFooter() {
   return (
     <footer id="contact" className="bg-[#060608] pb-14 pt-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="grid gap-10 border-b hairline pb-14 lg:grid-cols-12">
+        <div className="grid gap-10 pb-14 lg:grid-cols-12">
           <Reveal variant="up" className="lg:col-span-6">
             <span className="font-mono text-xs tracking-[0.22em] text-[#C9A96E]">
               06 — CONTACT & BOOKING INQUIRIES
@@ -73,7 +74,7 @@ export function ContactFooter() {
 
           {/* Direct Booking & Production Overview */}
           <Reveal variant="up" delay={100} className="lg:col-span-6">
-            <div className="rounded-sm border hairline bg-[#111115] p-6 sm:p-8">
+            <SpotlightCard className="rounded-sm border hairline bg-[#111115] p-6 sm:p-8 hover:border-white/20">
               <p className="font-mono text-xs tracking-widest text-[#C9A96E] uppercase">
                 Production & Representation Profile
               </p>
@@ -136,9 +137,10 @@ export function ContactFooter() {
                   <span>@moataz.aziz8</span>
                 </a>
               </div>
-            </div>
+            </SpotlightCard>
           </Reveal>
         </div>
+        <Reveal variant="line" className="h-px w-full bg-white/10" />
 
         <div className="mt-8 flex flex-col items-start justify-between gap-4 font-mono text-[11px] text-[#96938C] sm:flex-row sm:items-center">
           <p>

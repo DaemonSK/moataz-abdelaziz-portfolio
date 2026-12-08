@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { Award, Check, Copy, ExternalLink, Film, Maximize2 } from 'lucide-react';
 import { DP_2026_SLATE, DP_FEATURED_PROJECTS } from '../data/portfolio';
 import { LightboxSlide } from './CinemaLightbox';
+import { ParallaxFrame } from './ParallaxFrame';
 import { Reveal } from './Reveal';
+import { SpotlightCard } from './SpotlightCard';
 
 interface CinematographySectionProps {
   onOpenLightbox: (slides: LightboxSlide[], startIndex: number) => void;
@@ -33,7 +35,7 @@ export function CinematographySection({ onOpenLightbox }: CinematographySectionP
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         {/* Section Header */}
         <Reveal variant="up">
-          <div className="flex flex-col justify-between gap-6 border-b hairline pb-8 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-6 pb-8 md:flex-row md:items-end">
             <div>
               <span className="font-mono text-xs tracking-[0.22em] text-[#C9A96E]">
                 02 — CINEMATOGRAPHY / DIRECTOR OF PHOTOGRAPHY
@@ -48,6 +50,7 @@ export function CinematographySection({ onOpenLightbox }: CinematographySectionP
             </p>
           </div>
         </Reveal>
+        <Reveal variant="line" className="h-px w-full bg-white/10" />
 
         {/* 2026 UAE Director of Photography Slate */}
         <div className="mt-14">
@@ -66,8 +69,9 @@ export function CinematographySection({ onOpenLightbox }: CinematographySectionP
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {DP_2026_SLATE.map((item, idx) => (
               <Reveal key={item.id} variant="up" delay={(idx % 3) * 65} className="h-full">
-                <article
-                  className="flex h-full flex-col justify-between rounded-sm border hairline bg-[#111115] p-6 transition hover:border-[#C9A96E]/50"
+                <SpotlightCard
+                  as="article"
+                  className="flex h-full flex-col justify-between rounded-sm border hairline bg-[#111115] p-6 hover:border-[#C9A96E]/50"
                 >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -91,7 +95,7 @@ export function CinematographySection({ onOpenLightbox }: CinematographySectionP
                   <span>Role: Director of Photography</span>
                   <span>{item.location.replace('United Arab Emirates', 'UAE')}</span>
                 </div>
-                </article>
+                </SpotlightCard>
               </Reveal>
             ))}
           </div>
@@ -150,64 +154,72 @@ export function CinematographySection({ onOpenLightbox }: CinematographySectionP
             <div className="lg:col-span-8">
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {boyAndGirl.frames.slice(0, 3).map((frame, i) => (
-                  <button
+                  <Reveal
                     key={frame.src}
-                    onClick={() => onOpenLightbox(boyAndGirlSlides, i)}
-                    className={`group relative overflow-hidden rounded-sm border hairline bg-[#111115] text-left ${
+                    variant="curtain"
+                    delay={i * 75}
+                    className={
                       i === 0
                         ? 'col-span-2 aspect-video sm:col-span-2 sm:row-span-2 sm:aspect-auto sm:h-full'
                         : 'aspect-video'
-                    }`}
+                    }
                   >
-                    <img
-                      src={frame.src}
-                      alt={frame.caption}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                    />
-                    <div className="absolute inset-0 bg-black/0 transition group-hover:bg-black/25" />
-                    <span className="absolute bottom-2 right-2 rounded-sm bg-[#08080A]/80 px-2 py-0.5 font-mono text-[10px] text-[#F2EFE9] opacity-0 transition group-hover:opacity-100">
-                      FRAME {String(i + 1).padStart(2, '0')}
-                    </span>
-                  </button>
+                    <button
+                      onClick={() => onOpenLightbox(boyAndGirlSlides, i)}
+                      className="group relative h-full w-full overflow-hidden rounded-sm border hairline bg-[#111115] text-left"
+                    >
+                      <img
+                        src={frame.src}
+                        alt={frame.caption}
+                        loading="lazy"
+                        className="curtain-media h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                      />
+                      <div className="absolute inset-0 bg-black/0 transition group-hover:bg-black/25" />
+                      <span className="absolute bottom-2 right-2 translate-y-1 rounded-sm bg-[#08080A]/85 px-2 py-0.5 font-mono text-[10px] text-[#F2EFE9] opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                        FRAME {String(i + 1).padStart(2, '0')}
+                      </span>
+                    </button>
+                  </Reveal>
                 ))}
               </div>
 
               <div className="mt-3 grid grid-cols-3 gap-3">
                 {boyAndGirl.frames.slice(3, 6).map((frame, i) => (
-                  <button
-                    key={frame.src}
-                    onClick={() => onOpenLightbox(boyAndGirlSlides, i + 3)}
-                    className="group relative aspect-video overflow-hidden rounded-sm border hairline bg-[#111115] text-left"
-                  >
-                    <img
-                      src={frame.src}
-                      alt={frame.caption}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                    />
-                    <div className="absolute inset-0 bg-black/0 transition group-hover:bg-black/25" />
-                    <span className="absolute bottom-2 right-2 rounded-sm bg-[#08080A]/80 px-2 py-0.5 font-mono text-[10px] text-[#F2EFE9] opacity-0 transition group-hover:opacity-100">
-                      FRAME {String(i + 4).padStart(2, '0')}
-                    </span>
-                  </button>
+                  <Reveal key={frame.src} variant="curtain" delay={i * 65} className="aspect-video">
+                    <button
+                      onClick={() => onOpenLightbox(boyAndGirlSlides, i + 3)}
+                      className="group relative h-full w-full overflow-hidden rounded-sm border hairline bg-[#111115] text-left"
+                    >
+                      <img
+                        src={frame.src}
+                        alt={frame.caption}
+                        loading="lazy"
+                        className="curtain-media h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                      />
+                      <div className="absolute inset-0 bg-black/0 transition group-hover:bg-black/25" />
+                      <span className="absolute bottom-2 right-2 translate-y-1 rounded-sm bg-[#08080A]/85 px-2 py-0.5 font-mono text-[10px] text-[#F2EFE9] opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                        FRAME {String(i + 4).padStart(2, '0')}
+                      </span>
+                    </button>
+                  </Reveal>
                 ))}
               </div>
 
               <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
                 {boyAndGirl.frames.slice(6).map((frame, i) => (
-                  <button
-                    key={frame.src}
-                    onClick={() => onOpenLightbox(boyAndGirlSlides, i + 6)}
-                    className="group relative aspect-video overflow-hidden rounded-sm border hairline bg-[#111115]"
-                  >
-                    <img
-                      src={frame.src}
-                      alt={frame.caption}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                    />
-                  </button>
+                  <Reveal key={frame.src} variant="fade" delay={i * 40} className="aspect-video">
+                    <button
+                      onClick={() => onOpenLightbox(boyAndGirlSlides, i + 6)}
+                      className="group relative h-full w-full overflow-hidden rounded-sm border hairline bg-[#111115]"
+                    >
+                      <img
+                        src={frame.src}
+                        alt={frame.caption}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      />
+                    </button>
+                  </Reveal>
                 ))}
               </div>
             </div>
@@ -219,7 +231,7 @@ export function CinematographySection({ onOpenLightbox }: CinematographySectionP
         <Reveal variant="up" delay={60}>
           <div className="mt-20 border-t hairline pt-16">
           <div className="grid items-center gap-8 rounded-sm border hairline bg-[#111115] p-6 sm:p-8 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+            <Reveal variant="curtain" className="lg:col-span-6">
               <button
                 onClick={() =>
                   onOpenLightbox(
@@ -237,14 +249,16 @@ export function CinematographySection({ onOpenLightbox }: CinematographySectionP
                 }
                 className="group relative aspect-video w-full overflow-hidden rounded-sm border hairline bg-[#08080A]"
               >
-                <img
-                  src={diffProp.frames[0].src}
-                  alt={diffProp.frames[0].caption}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
-                />
+                <ParallaxFrame strength={8} scale={1.01} className="h-full w-full">
+                  <img
+                    src={diffProp.frames[0].src}
+                    alt={diffProp.frames[0].caption}
+                    loading="lazy"
+                    className="h-full w-full object-contain bg-[#08080A] transition duration-500 group-hover:scale-[1.02]"
+                  />
+                </ParallaxFrame>
               </button>
-            </div>
+            </Reveal>
 
             <div className="lg:col-span-6">
               <div className="flex flex-wrap items-center gap-2">

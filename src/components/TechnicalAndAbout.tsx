@@ -1,6 +1,7 @@
 import { Cpu, GraduationCap, Languages, Wrench } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { Reveal } from './Reveal';
+import { SpotlightCard } from './SpotlightCard';
 
 export function TechnicalAndAbout() {
   return (
@@ -23,7 +24,7 @@ export function TechnicalAndAbout() {
             </div>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-sm border hairline bg-[#111115] p-5">
+              <SpotlightCard className="rounded-sm border hairline bg-[#111115] p-5 hover:border-white/20">
                 <div className="flex items-center gap-2 font-mono text-xs text-[#C9A96E]">
                   <GraduationCap className="h-4 w-4" />
                   <span>EDUCATION</span>
@@ -35,9 +36,9 @@ export function TechnicalAndAbout() {
                 <p className="mt-2 font-mono text-[11px] text-[#C9A96E]">
                   Graduated: {PROFILE.education.graduated}
                 </p>
-              </div>
+              </SpotlightCard>
 
-              <div className="rounded-sm border hairline bg-[#111115] p-5">
+              <SpotlightCard className="rounded-sm border hairline bg-[#111115] p-5 hover:border-white/20">
                 <div className="flex items-center gap-2 font-mono text-xs text-[#C9A96E]">
                   <Languages className="h-4 w-4" />
                   <span>LANGUAGES</span>
@@ -50,28 +51,28 @@ export function TechnicalAndAbout() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </SpotlightCard>
             </div>
           </Reveal>
 
           {/* Camera Systems, Competencies & AI Pre-Vis */}
           <Reveal variant="up" delay={90} className="space-y-6 lg:col-span-6">
-            <div className="rounded-sm border hairline bg-[#111115] p-6">
+            <SpotlightCard className="rounded-sm border hairline bg-[#111115] p-6 hover:border-white/20">
               <div className="flex items-center gap-2 font-mono text-xs text-[#C9A96E]">
                 <Wrench className="h-4 w-4" />
                 <span>CAMERA SYSTEMS & PRODUCTION ECOSYSTEMS</span>
               </div>
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {PROFILE.cameraSystems.map((cam) => (
-                  <div key={cam.brand} className="rounded-sm border hairline bg-[#08080A] px-3.5 py-3">
+                  <div key={cam.brand} className="rounded-sm border hairline bg-[#08080A] px-3.5 py-3 transition hover:border-[#C9A96E]/40">
                     <p className="font-mono text-sm font-medium text-[#F2EFE9]">{cam.brand}</p>
                     <p className="mt-0.5 text-[11px] text-[#96938C]">{cam.note}</p>
                   </div>
                 ))}
               </div>
-            </div>
+            </SpotlightCard>
 
-            <div className="rounded-sm border hairline bg-[#111115] p-6">
+            <SpotlightCard className="rounded-sm border hairline bg-[#111115] p-6 hover:border-white/20">
               <p className="font-mono text-xs tracking-widest text-[#C9A96E] uppercase">
                 Core Competencies
               </p>
@@ -85,9 +86,9 @@ export function TechnicalAndAbout() {
                   </span>
                 ))}
               </div>
-            </div>
+            </SpotlightCard>
 
-            <div className="rounded-sm border hairline bg-[#111115] p-6">
+            <SpotlightCard className="rounded-sm border hairline bg-[#111115] p-6 hover:border-white/20">
               <div className="flex items-center gap-2 font-mono text-xs text-[#C9A96E]">
                 <Cpu className="h-4 w-4" />
                 <span>AI & GENERATIVE PRE-VISUALIZATION WORKFLOWS</span>
@@ -106,7 +107,7 @@ export function TechnicalAndAbout() {
                   </span>
                 ))}
               </div>
-            </div>
+            </SpotlightCard>
           </Reveal>
         </div>
       </div>

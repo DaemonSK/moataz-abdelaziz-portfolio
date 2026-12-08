@@ -1,7 +1,9 @@
 import { BadgeCheck, Camera, ExternalLink, Lock } from 'lucide-react';
 import { CAMERA_DEPT_CREDITS, NETFLIX_CREDITS } from '../data/portfolio';
 import { LightboxSlide } from './CinemaLightbox';
+import { ParallaxFrame } from './ParallaxFrame';
 import { Reveal } from './Reveal';
+import { SpotlightCard } from './SpotlightCard';
 
 interface CameraDepartmentSectionProps {
   onOpenLightbox: (slides: LightboxSlide[], startIndex: number) => void;
@@ -33,7 +35,7 @@ export function CameraDepartmentSection({ onOpenLightbox }: CameraDepartmentSect
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         {/* Section Header */}
         <Reveal variant="up">
-          <div className="flex flex-col justify-between gap-6 border-b hairline pb-8 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-6 pb-8 md:flex-row md:items-end">
             <div>
               <span className="font-mono text-xs tracking-[0.22em] text-[#C9A96E]">
                 03 — CAMERA DEPARTMENT EXPERIENCE
@@ -48,6 +50,7 @@ export function CameraDepartmentSection({ onOpenLightbox }: CameraDepartmentSect
             </p>
           </div>
         </Reveal>
+        <Reveal variant="line" className="h-px w-full bg-white/10" />
 
         {/* Netflix Originals Highlight */}
         <div className="mt-12">
@@ -58,8 +61,8 @@ export function CameraDepartmentSection({ onOpenLightbox }: CameraDepartmentSect
           <div className="grid gap-4 md:grid-cols-2">
             {NETFLIX_CREDITS.map((nx, idx) => (
               <Reveal key={nx.id} variant="up" delay={idx * 80} className="h-full">
-                <div
-                  className="flex h-full flex-col justify-between rounded-sm border border-white/15 bg-gradient-to-br from-[#161316] to-[#111115] p-6 sm:p-7 transition hover:border-white/25"
+                <SpotlightCard
+                  className="flex h-full flex-col justify-between rounded-sm border border-white/15 bg-gradient-to-br from-[#161316] to-[#111115] p-6 sm:p-7 hover:border-white/25"
                 >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -81,7 +84,7 @@ export function CameraDepartmentSection({ onOpenLightbox }: CameraDepartmentSect
                   <span>{nx.category}</span>
                   <span>{nx.location}</span>
                 </div>
-                </div>
+                </SpotlightCard>
               </Reveal>
             ))}
           </div>
@@ -91,19 +94,21 @@ export function CameraDepartmentSection({ onOpenLightbox }: CameraDepartmentSect
         {adventurousFive && adventurousFive.stillSrc && (
           <Reveal variant="up" delay={60}>
             <div className="mt-12 grid items-center gap-8 rounded-sm border hairline bg-[#111115] p-6 sm:p-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+            <Reveal variant="curtain" className="lg:col-span-7">
               <button
                 onClick={() => openCreditProof(adventurousFive)}
                 className="group relative aspect-[2/1] w-full overflow-hidden rounded-sm border hairline bg-[#08080A]"
               >
-                <img
-                  src={adventurousFive.stillSrc}
-                  alt={`${adventurousFive.title} (${adventurousFive.year})`}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
-                />
+                <ParallaxFrame strength={12} scale={1.04} className="h-full w-full">
+                  <img
+                    src={adventurousFive.stillSrc}
+                    alt={`${adventurousFive.title} (${adventurousFive.year})`}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
+                  />
+                </ParallaxFrame>
               </button>
-            </div>
+            </Reveal>
             <div className="lg:col-span-5">
               <span className="font-mono text-[11px] tracking-widest text-[#C9A96E] uppercase">
                 {adventurousFive.year} · {adventurousFive.role}
@@ -153,8 +158,9 @@ export function CameraDepartmentSection({ onOpenLightbox }: CameraDepartmentSect
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {remainingCredits.map((credit, idx) => (
               <Reveal key={credit.id} variant="up" delay={(idx % 3) * 60} className="h-full">
-                <article
-                  className="flex h-full flex-col justify-between rounded-sm border hairline bg-[#111115] p-5 transition hover:border-white/20"
+                <SpotlightCard
+                  as="article"
+                  className="flex h-full flex-col justify-between rounded-sm border hairline bg-[#111115] p-5 hover:border-white/20"
                 >
                 <div>
                   <div className="flex items-start gap-4">
@@ -209,7 +215,7 @@ export function CameraDepartmentSection({ onOpenLightbox }: CameraDepartmentSect
                     </a>
                   ))}
                 </div>
-                </article>
+                </SpotlightCard>
               </Reveal>
             ))}
           </div>

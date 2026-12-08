@@ -88,6 +88,7 @@ export function CinemaLightbox({
         )}
 
         <img
+          key={current.src}
           src={current.src}
           alt={current.caption}
           className="lightbox-panel max-h-[72vh] max-w-full rounded-sm border hairline object-contain shadow-2xl"

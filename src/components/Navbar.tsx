@@ -23,6 +23,10 @@ export function Navbar() {
 
     const observer = new IntersectionObserver(
       (entries) => {
+        if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 80) {
+          setActiveId('contact');
+          return;
+        }
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
@@ -36,8 +40,20 @@ export function Navbar() {
       }
     );
 
+    const onScrollEdge = () => {
+      if (window.scrollY < 160) {
+        setActiveId('');
+      } else if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 80) {
+        setActiveId('contact');
+      }
+    };
+
     elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    window.addEventListener('scroll', onScrollEdge, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScrollEdge);
+    };
   }, []);
 
   return (
